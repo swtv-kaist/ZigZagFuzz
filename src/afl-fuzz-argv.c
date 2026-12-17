@@ -195,7 +195,8 @@ u32 get_argv_id(afl_state_t *afl, struct queue_entry *q) {
 
 u32 get_file_id(afl_state_t *afl) {
   u32 file_id;
-  if (afl->mut_file_only) {
+  if (afl->mut_file_only || unlikely(afl->current_entry >= afl->queued_items ||
+                                     !afl->queue_buf[afl->current_entry])) {
     file_id = afl->num_unique_files++;
     if (unlikely(afl->file_to_queue_size_size == file_id)) {
       afl->file_to_queue_size_size *= 2;
